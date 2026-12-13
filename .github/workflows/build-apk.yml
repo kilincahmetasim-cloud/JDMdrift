@@ -24,7 +24,9 @@ jobs:
           pip install --upgrade pip setuptools wheel cython==0.29.36 buildozer
 
       - name: Build APK with Buildozer
-        run: buildozer android debug
+        run: |
+          yes | /home/runner/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager --sdk_root=/home/runner/.buildozer/android/platform/android-sdk "platform-tools" "platforms;android-34" "build-tools;34.0.0" || true
+          buildozer android debug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
